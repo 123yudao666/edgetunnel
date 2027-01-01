@@ -1,8 +1,8 @@
 import { connect } from "cloudflare:sockets";
 
 // 配置区块
-let 订阅路径 = "订阅路径";
-let 伪装网页;
+let 订阅路径 = "K7mQx2vTzLed";
+let 伪装网页 = "baidu.com";
 let 验证UUID;
 let 反代IP = "proxyip.cmliussss.net";
 
@@ -26,7 +26,7 @@ export default {
     订阅路径 = env.SUB_PATH ?? 订阅路径;
     验证UUID = 生成UUID();
     反代IP = env.PROXY_IP ?? 反代IP;
-    伪装网页 = env.FAKE_WEB;
+    伪装网页 = (env && env.FAKE_WEB) || 伪装网页;
 
     const url = new URL(访问请求.url);
     const 读取我的请求标头 = 访问请求.headers.get("Upgrade");
